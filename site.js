@@ -179,7 +179,7 @@ document.addEventListener("click", async e => {
   document.querySelectorAll(".shmenu:not([hidden])").forEach(m => { if (!b || m !== b.nextElementSibling){ m.hidden = true; m.previousElementSibling.setAttribute("aria-expanded", "false"); } });
   if (b){ e.preventDefault(); e.stopPropagation();
     const m = b.nextElementSibling; if (!m.hidden){ m.hidden = true; b.setAttribute("aria-expanded", "false"); return; }
-    const d = b.dataset, url = shareURL(d.share, d.id), text = `${d.title}${d.line ? " — " + d.line : ""}`;
+    const d = b.dataset, url = shareURL(d.share, d.id) + "?via=reader", text = `${d.title}${d.line ? " — " + d.line : ""}`;
     const wa = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url);
     const native = navigator.share && !(window.claude && window.claude.use);
     m.innerHTML = `<a href="${wa}" target="_blank" rel="noopener" class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .6-.3 1.4-1 1.7-.7.3-1.6.4-3.4-.4a9 9 0 0 1-3.6-3.3c-.7-1.1-.8-2.2-.5-3z"/></svg>WhatsApp</a>
@@ -187,11 +187,13 @@ document.addEventListener("click", async e => {
       ${native ? `<button type="button" class="nt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>More…</button>` : ""}
       <span class="shurl" hidden>${esc(url)}</span>`;
     m.hidden = false; b.setAttribute("aria-expanded", "true");
-    m.querySelector(".cp").onclick = async ev => { ev.stopPropagation(); const c = ev.currentTarget;
+    const logShare = how => { if (window.fgTrack) fgTrack("open", "Share: " + d.title + " · " + how); };
+    m.querySelector(".wa").addEventListener("click", ev => { ev.stopPropagation(); logShare("WhatsApp"); });
+    m.querySelector(".cp").onclick = async ev => { ev.stopPropagation(); const c = ev.currentTarget; logShare("Copy link");
       try { await navigator.clipboard.writeText(url); c.lastChild.textContent = "Link copied"; }
       catch (er){ const u = m.querySelector(".shurl"); u.hidden = false; c.lastChild.textContent = "Copy this link:";
         const r = document.createRange(); r.selectNodeContents(u); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
-    const nt = m.querySelector(".nt"); if (nt) nt.onclick = async ev => { ev.stopPropagation(); try { await navigator.share({title: d.title, text, url}); } catch (er){} };
+    const nt = m.querySelector(".nt"); if (nt) nt.onclick = async ev => { ev.stopPropagation(); logShare("More"); try { await navigator.share({title: d.title, text, url}); } catch (er){} };
     return; }
   if (!e.target.closest(".shmenu")) return;
 });
@@ -956,7 +958,7 @@ function fgTrack(kind, what){
   try { if (document.referrer){ const r = new URL(document.referrer);
     if (r.origin !== location.origin) from = r.hostname.replace(/^www\./, "");
     else { const m = r.pathname.match(/\/(s|f|m)\/([^/]+)\//); from = m ? "share link: " + m[2] : "this site"; } } } catch (e){}
-  try { const v = new URLSearchParams(location.search).get("via"); if (v && /^[a-z0-9-]{1,40}$/i.test(v)) from = "post: " + v; } catch (e){}
+  try { const v = new URLSearchParams(location.search).get("via"); if (v && /^[a-z0-9-]{1,40}$/i.test(v)) from = v === "reader" ? "reader share" : "post: " + v; } catch (e){}
   const device = matchMedia("(max-width: 700px)").matches ? "Phone" : matchMedia("(max-width: 1100px)").matches ? "Tablet" : "Desktop";
   const body = JSON.stringify({kind, example: what || "", page: location.pathname, visitor: fgVid(), from, device});
   /* mark the day as done only once the Worker confirms, so a failed send is retried on the next page load */
