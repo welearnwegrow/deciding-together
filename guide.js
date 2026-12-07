@@ -208,7 +208,7 @@ async function pdf(text){
     doc.line(M, 806, W - M, 806);
     doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(110);
     doc.text("A field guide to deciding together (Education edition)", M, 820);
-    doc.text("CC BY-NC-ND 4.0 - 2026 We Learn, We Grow - welearnwegrow.bio", M, 831);
+    doc.text("CC BY-NC-ND 4.0 - 2026 We Learn, We Grow - welearnwegrow.github.io/about", M, 831);
     doc.text(`${i} of ${n}`, W - M, 820, {align: "right"});
   }
   const bytes = new Uint8Array(doc.output("arraybuffer")), name = "guide-me-" + new Date().toISOString().slice(0, 10) + ".pdf";
