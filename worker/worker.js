@@ -8,6 +8,9 @@
    then updated, so Notion's block count grows by one per visitor rather than one per event (Notion counts each new
    row as a block; updating a row's properties does not add page content). Events with no Visitor ID go to one shared
    "anonymous" row. Rows without "First seen" (left over from the old one-row-per-event log) are ignored.
+   The Log column keeps one line per event, oldest first, in a fixed format the readers dashboard parses:
+     YYYY-MM-DD HH:MM Visit <page> from <source> | Opened <what> | Scrolled <page> <n>% <n>s <n> cards, reached "<heading>"
+     Feedback <example>: <reaction> | <note> | Download <file> (wants updates) | Guide me conversation $<cost> (saved)
    Secrets (set in the Cloudflare dashboard, never in this file): NOTION_TOKEN, NOTION_DB_ID, ANTHROPIC_API_KEY.
    Variables: ALLOWED_ORIGIN, e.g. https://welearnwegrow.github.io
               GUIDE_MODEL (optional), default claude-sonnet-5-5
@@ -65,7 +68,7 @@ async function guide(body, env, headers){
 /* ---------- one row per visitor ---------- */
 const NOTION = "https://api.notion.com/v1";
 const CHUNK = 1900;                 /* Notion allows 2000 characters per piece of text */
-const LOG_MAX = CHUNK;              /* the Log keeps the most recent ~1900 characters */
+const LOG_MAX = 20 * CHUNK;         /* the Log keeps the most recent ~38,000 characters (several hundred events) */
 const LIST_MAX = 4 * CHUNK;         /* Opened, Downloads, Feedback */
 const TRANSCRIPT_MAX = 10 * CHUNK;  /* Transcripts: the most recent ~19,000 characters */
 
@@ -80,7 +83,7 @@ const plain = p => p ? ((p.title || p.rich_text || []).map(t => t.plain_text || 
 const rich = (s, max) => { s = String(s || "").slice(0, max || CHUNK); const out = []; for (let i = 0; i < s.length; i += CHUNK) out.push({text: {content: s.slice(i, i + CHUNK)}}); return out; };
 const keepTail = (s, max) => { if (s.length <= max) return s; s = s.slice(s.length - max); const i = s.indexOf("\n"); return i >= 0 ? s.slice(i + 1) : s; };   /* newest lines at the end; drop whole old lines */
 const keepHead = (s, max) => s.length > max ? s.slice(0, max) : s;           /* newest lines are at the top */
-const stamp = () => new Date().toISOString().slice(5, 16).replace("T", " ");  /* MM-DD HH:MM, UTC */
+const stamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");  /* YYYY-MM-DD HH:MM, UTC */
 
 function readRow(page){
   const p = page.properties || {}, num = k => (p[k] && p[k].number) || 0;
@@ -171,7 +174,7 @@ async function transcript(body, env, headers){
     r.guide += 1; r.cost += cost;
     if (page && !r.pages.includes(page)) r.pages.push(page);
     if (consent) r.transcripts = keepHead("=== " + stamp() + " UTC ===\n" + text + (r.transcripts ? "\n\n" + r.transcripts : ""), TRANSCRIPT_MAX);
-    return consent ? "Guide me conversation (saved)" : "Guide me conversation";
+    return `Guide me conversation $${cost}${consent ? " (saved)" : ""}`;
   });
   return done(ok, headers);
 }
@@ -189,7 +192,7 @@ async function feedback(body, env, headers){
     r.feedbackCount += 1;
     if (page && !r.pages.includes(page)) r.pages.push(page);
     r.feedback = addLine(r.feedback, `${stamp()} ${what}: ${reactionName}${note ? " | " + note.replace(/\s+/g, " ") : ""}`, LIST_MAX);
-    return `Feedback ${what}: ${reactionName}`;
+    return `Feedback ${isTool ? example : what}: ${reactionName}${note ? " | " + note.replace(/\s+/g, " ") : ""}`;
   });
   return done(ok, headers);
 }
@@ -209,8 +212,7 @@ async function visit(body, env, headers, request){
     if (!r.from && from) r.from = from;            /* first source wins */
     if (!r.country && country) r.country = country;
     if (device) r.device = device;
-    const short = page.replace(/^\/deciding-together\//, "/") || "/";
-    if (kind === "Visit"){ r.visits += 1; return `Visit ${short}${from ? " from " + from : ""}`; }
+    if (kind === "Visit"){ r.visits += 1; return `Visit ${page || "/"}${from ? " from " + from : ""}`; }
     if (kind === "Opened"){
       r.openedCount += 1;
       if (!r.opened.split("\n").includes(what)) r.opened = keepHead(r.opened ? r.opened + "\n" + what : what, LIST_MAX);
@@ -219,7 +221,7 @@ async function visit(body, env, headers, request){
     const scroll = num(body.scroll, 100), secs = num(body.seconds, 3600), cards = num(body.cards, 500);
     if (scroll >= r.maxScroll){ r.maxScroll = scroll; r.heading = what; }
     r.seconds += secs; r.cards = Math.max(r.cards, cards);
-    return `Scrolled ${short} ${scroll}% ${secs}s, reached "${what}"`;
+    return `Scrolled ${page || "/"} ${scroll}% ${secs}s ${cards} cards, reached "${what}"`;
   });
   return done(ok, headers);
 }
