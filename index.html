@@ -65,7 +65,9 @@
 .sit:hover{border-color:var(--ochre); transform:translateY(-2px)}
 .guideline{margin-top:12px; font-size:.95rem; color:var(--ink-soft)}
 .guideline a{color:var(--ochre-deep)}
-.forwho h2{font-size:1.4rem; margin-bottom:8px}
+.forwho{margin-top:40px; background:color-mix(in srgb, var(--teal) 10%, var(--paper)); border:1px solid color-mix(in srgb, var(--teal) 30%, transparent); border-radius:16px; padding:22px 26px}
+.forwho h2{font-size:1.4rem; margin-bottom:8px; color:var(--teal)}
+@media (max-width:560px){ .forwho{padding:18px; margin-top:28px} }
 .forwho p{max-width:70ch; color:var(--ink-soft)}
 @media (max-width:980px){ .sitgrid{grid-template-columns:repeat(2, minmax(0,1fr))} }
 @media (max-width:560px){ .sitgrid{grid-template-columns:minmax(0,1fr); gap:8px} .sit{padding:12px 14px}
@@ -150,12 +152,12 @@
     </section>
   </div>
   <div class="wrap">
-    <section class="block">
-      <ol class="stops" id="stops"></ol>
-    </section>
     <section class="block forwho">
       <h2>Who this guide is for</h2>
 <p data-edit="dom:index:lead2" data-html="1">It is written for the people who make decisions in and around schools, public or private: students in councils, clubs and activities; teachers; parents; principals and owners; boards and policy makers; and the NGOs and universities that work with schools. Each structure is shown alongside the social forces that shape it, the pressures inside any group such as who speaks first, who stays quiet and who copies the crowd. The same structure can work well or badly depending on the context.</p>
+    </section>
+    <section class="block">
+      <ol class="stops" id="stops"></ol>
     </section>
   </div>
 </main>
