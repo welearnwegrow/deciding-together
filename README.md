@@ -10,11 +10,8 @@ Static site for GitHub Pages. Open `index.html`, or serve the folder.
 ## Feedback setup
 
 1. **Notion**: create an internal integration at https://www.notion.so/my-integrations and copy its secret.
-   The database "User Log - Making Decisions Together" holds ONE ROW PER VISITOR, which keeps Notion's block count down.
-   Its columns: `Visitor` (title), `Visitor ID`, `Came from`, `Country`, `Opened`, `Furthest heading`, `Downloads`,
-   `Feedback`, `Transcripts`, `Log` (text); `First seen`, `Last seen` (date); `Visits`, `Events`, `Opened count`,
-   `Max scroll %`, `Seconds`, `Cards seen`, `Feedback count`, `Guide me`, `Est. cost (USD)` (number);
-   `Device` (select), `Pages` (multi-select), `Email` (email), `Updates` (checkbox).
+   The database "User Log - Making Decisions Together" has these properties:
+   `Example` (title), `Kind` (select), `Reaction` (select), `Note` (text), `Page` (text), `Time` (date).
    Open the database, choose ••• → Connections, and add the integration.
    The database ID is the 32-character code in its URL.
 2. **Cloudflare**: Workers & Pages → Create → Worker. Paste `worker/worker.js`, deploy.
