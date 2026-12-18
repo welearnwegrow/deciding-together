@@ -94,8 +94,8 @@
         <h1 data-edit="dom:home:h1" data-html="1">Power hides in <em>how we decide</em></h1>
         <p class="lead" data-edit="dom:home:lead1" data-html="1">Most of us picture two ways to make a decision: the person in charge makes the call, or everyone votes. Schools and groups have many more options than that, and each one shares power differently. This guide helps you choose <i>how</i> your group decides.</p>
         <div class="ctas">
-          <a class="btn pri" href="tool.html">✦ Describe your situation</a>
-          <a class="btn" href="structures.html">Browse 25 ways to decide</a>
+          <a class="btn pri pdfgo" href="deciding-together-25-ways.pdf" download>Download the free PDF</a>
+          <a class="btn" href="tool.html">✦ Describe your situation</a>
         </div>
       </div>
       <figure class="heroart"><img src="img/home-hero.jpg" alt="Woodcut-style illustration of students and a teacher sitting in a circle around a low table, each placing stones in bowls." width="1200" height="904"></figure>
@@ -147,7 +147,7 @@
 <script>
 window.PAGE = "home";
 window.page = function(){
-  const dl = document.querySelector(".pdfdl"); if (dl) dl.addEventListener("click", e => { e.preventDefault(); if (window.fgTrack) fgTrack("open", "Download: 25 ways PDF"); fgGate(dl.getAttribute("href"), "25 ways to decide together"); });
+  document.querySelectorAll(".pdfdl, .pdfgo").forEach(dl => dl.addEventListener("click", e => { e.preventDefault(); if (window.fgTrack) fgTrack("open", "Download: 25 ways PDF"); fgGate(dl.getAttribute("href"), "25 ways to decide together"); }));
   document.querySelectorAll(".door").forEach(a => a.addEventListener("click", () => { if (window.fgTrack) fgTrack("open", "Home door: " + a.querySelector(".q").textContent); }));
 };
 </script>
