@@ -1,11 +1,199 @@
-<!doctype html>
-<html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BD2LBVB"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Structures · Decision-Making Field Guide</title>
-<script>location.replace("index.html" + location.hash);</script></head>
-<body style="font-family:system-ui,sans-serif;padding:24px"><p>The structures now live in the <a href="index.html">lessons</a>.</p></body></html>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structures · Deciding Together: A Field Guide</title>
+<meta name="description" content="A field guide to the ways groups make decisions, from one person deciding to consent rounds and lotteries, with school examples of when each works and when it backfires.">
+<link rel="canonical" href="https://welearnwegrow.github.io/deciding-together/structures.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deciding Together: A Field Guide">
+<meta property="og:title" content="Deciding Together: A Field Guide">
+<meta property="og:description" content="A field guide to the ways groups make decisions, from one person deciding to consent rounds and lotteries, with school examples of when each works and when it backfires.">
+<meta property="og:url" content="https://welearnwegrow.github.io/deciding-together/structures.html">
+<meta property="og:image" content="https://welearnwegrow.github.io/deciding-together/og-tree.jpg">
+<meta property="og:image:secure_url" content="https://welearnwegrow.github.io/deciding-together/og-tree.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Deciding Together, a field guide: woodcut-style illustration of a meeting under a tree.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deciding Together: A Field Guide">
+<meta name="twitter:description" content="A field guide to the ways groups make decisions, from one person deciding to consent rounds and lotteries, with school examples of when each works and when it backfires.">
+<meta name="twitter:image" content="https://welearnwegrow.github.io/deciding-together/og-tree.jpg">
+<meta name="twitter:image:alt" content="Deciding Together, a field guide: woodcut-style illustration of a meeting under a tree.">
+<meta name="theme-color" content="#46716f">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=tree1">
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180.png?v=tree1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Deciding Together: A Field Guide", "alternateName": ["A field guide to deciding together", "Deciding together"], "url": "https://welearnwegrow.github.io/deciding-together/", "description": "A field guide to the ways groups make decisions, from one person deciding to consent rounds and lotteries, with school examples of when each works and when it backfires.", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "We Learn We Grow", "url": "https://welearnwegrow.github.io/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Deciding Together: A Field Guide (Education edition)", "url": "https://welearnwegrow.github.io/deciding-together/", "description": "A field guide to the ways groups make decisions, from one person deciding to consent rounds and lotteries, with school examples of when each works and when it backfires.", "inLanguage": "en", "educationalLevel": "Professional development", "audience": {"@type": "EducationalAudience", "educationalRole": ["teacher", "administrator", "parent", "student"]}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "We Learn We Grow", "url": "https://welearnwegrow.github.io/about/"}}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap">
+<link rel="icon" href="img/favicon.png?v=tree1" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png?v=tree1">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{display:flex; flex-direction:column; gap:28px}
+.herotop{position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:center; padding-top:24px}
+.herotop .txt{display:flex; flex-direction:column; gap:22px; position:relative; z-index:1}
+.herotop h1{font-size:clamp(2.6rem,7.6vw,7.4rem); width:80vw; max-width:100%; line-height:1}
+.edition{align-self:flex-start; border:1px solid var(--ochre); border-radius:999px; padding:5px 14px; margin-bottom:-6px}
+.hero .lede{font-size:1rem; max-width:80%; display:flex; flex-direction:column; gap:14px}
+
+.heroart{margin:0; position:relative; align-self:stretch; min-height:300px}
+.heroart img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 50%;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 28%), linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%); -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right, transparent 0, #000 28%), linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%); mask-composite:intersect}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .heroart img{opacity:.78} }
+:root[data-theme="dark"] .heroart img{opacity:.78}
+@media (max-width:820px){ .herotop{grid-template-columns:minmax(0,1fr); min-height:0} .heroart{min-height:220px; order:-1} .heroart img{-webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent 100%); mask-image:linear-gradient(to bottom, #000 70%, transparent 100%)} }
+.guideline{margin-top:12px; font-size:.95rem; color:var(--ink-soft)}
+.guideline a{color:var(--ochre-deep)}
+.forwho{margin-top:40px; background:color-mix(in srgb, var(--teal) 10%, var(--paper)); border:1px solid color-mix(in srgb, var(--teal) 30%, transparent); border-radius:16px; padding:22px 26px}
+.forwho h2{font-size:1.4rem; margin-bottom:8px; color:var(--teal)}
+@media (max-width:560px){ .forwho{padding:18px; margin-top:28px} }
+.forwho p{max-width:70ch; color:var(--ink-soft)}
+.pdfdl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:24px; align-items:center; margin-top:8px; padding:20px 24px; border-radius:18px; background:var(--surface); border:1px solid var(--line); text-decoration:none; color:var(--ink); box-shadow:var(--shadow)}
+.pdfdl img{width:150px; height:auto; border-radius:6px; border:1px solid var(--line); box-shadow:0 6px 18px rgba(0,0,0,.12); transform:rotate(-2deg); transition:transform .2s}
+.pdfdl:hover img{transform:rotate(0)}
+.pdft{display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+.pdft b{font-family:var(--serif); font-weight:400; font-size:clamp(1.6rem,3.4vw,2.4rem); line-height:1.05}
+.pdft > span:not(.smk):not(.btn){color:var(--ink-soft); max-width:52ch}
+.pdfbtn{font-size:1.05rem; padding:12px 22px; background:var(--ochre); border-color:var(--ochre); color:#2A2113}
+@media (max-width:560px){ .pdfdl{grid-template-columns:96px minmax(0,1fr); gap:14px; padding:14px} .pdfdl img{width:96px} .pdfbtn{font-size:.95rem; padding:10px 16px} }
+.smap{margin-top:8px}
+.smk{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--label); margin-bottom:6px}
+.smcols{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border-top:2px solid var(--ink)}
+.smcol{padding:12px 18px 6px; border-left:1px solid var(--line)}
+.smcol:first-child{border-left:0; padding-left:0}
+.smh{display:flex; align-items:baseline; gap:10px; text-decoration:none; color:var(--ink)}
+.smn{font-family:var(--serif); font-size:2.4rem; line-height:1; color:var(--ochre-deep)}
+.smt{font-family:var(--serif); font-size:1.25rem; line-height:1.15}
+.smh:hover .smt{text-decoration:underline; text-decoration-color:var(--ochre); text-underline-offset:4px}
+.sms{font-size:.86rem; color:var(--ink-mute); margin:4px 0 6px; min-height:2.6em}
+.smcol ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+.smcol li a{display:flex; gap:7px; align-items:baseline; font-size:.93rem; color:var(--ink-soft); text-decoration:none; padding:2px 0}
+.smcol li a::before{content:"\2192"; flex:none; color:var(--ochre-deep); font-size:.85em; transition:transform .15s}
+.smcol li a:hover{color:var(--ink)}
+.smcol li a:hover::before{transform:translateX(3px)}
+@media (max-width:980px){ .smcols{grid-template-columns:repeat(2, minmax(0,1fr))} .smcol:nth-child(3){border-left:0; padding-left:0} .smcol{border-top:1px solid var(--line)} .smcol:nth-child(-n+2){border-top:0} }
+@media (max-width:560px){ .smcols{grid-template-columns:minmax(0,1fr)} .smcol{border-left:0; padding-left:0; border-top:1px solid var(--line)} .smcol:first-child{border-top:0} .smcol:nth-child(2){border-top:1px solid var(--line)} .sms{min-height:0} }
+.menu{border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); padding:20px 22px}
+.menu h2{font-size:1.5rem; margin-bottom:12px}
+.menu ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:2px 28px}
+.menu a{display:grid; grid-template-columns:2.2rem minmax(0,1fr); gap:10px; align-items:baseline; padding:9px 4px; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink)}
+.menu a:hover{color:var(--ochre-deep)}
+.menu a span:first-child{font-family:var(--serif); font-size:1.25rem; color:var(--ochre-deep)}
+.menu a.tool span:first-child{color:var(--ink)}
+.stops{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.stop{display:grid; grid-template-columns:64px minmax(0,1fr); gap:10px 22px; padding-block:30px; position:relative; scroll-margin-top:16px}
+.stop::before{content:""; position:absolute; left:31px; top:0; bottom:0; border-left:2px dotted var(--line)}
+.stop:first-child::before{top:40px} .stop:last-child::before{bottom:calc(100% - 40px)}
+.stop .ring{width:62px; height:62px; font-size:1.8rem; background:var(--paper); position:relative; z-index:1}
+.stop .body{display:flex; flex-direction:column; gap:14px; min-width:0}
+.stop .body > p{max-width:70ch}
+.stop .sub{font-size:1.2rem; font-weight:700; line-height:1.35; color:var(--ink); margin-top:-6px}
+.stop .school{font-size:.97rem; color:var(--ink-soft)}
+.stop .school b{font-weight:700; color:var(--ink)}
+.agree{border-left:3px solid var(--teal); padding:4px 0 4px 16px; display:flex; flex-direction:column; gap:8px}
+.agree .kicker{color:var(--teal)}
+.agree .flinks{font-size:.9rem; color:var(--ink-mute)}
+.agree .flinks a{color:var(--ink-soft)}
+.stop.final .ring{border-color:var(--ochre); border-style:solid; border-width:3px; background:var(--ochre); color:#2A2113}
+@media (max-width:560px){ .stop{grid-template-columns:44px minmax(0,1fr)} .stop .ring{width:44px; height:44px; font-size:1.2rem} .stop::before{left:21px} }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="herotop">
+        <div class="txt">
+          <p class="kicker edition" data-edit="dom:index:edition">Education edition</p>
+          <h1 data-edit="dom:index:h1" data-html="1">A field guide to <em>deciding together</em></h1>
+          <div class="lede soft">
+            <p data-edit="dom:index:lead1" data-html="1">Most people think decisions are made in one of two ways: the person in charge makes the call, or everyone votes and the majority wins. Individuals and groups have more options than that. Consent-based decision making is often a good choice when participation matters, and when some people care much more than others, quadratic voting lets them show how strongly they feel, which a simple majority vote can’t. This guide sets out those options so an individual or group can choose <b><i>how</i></b><b><i> it decides</i></b>.</p>
+          </div>
+        </div>
+      </div>
+      <a class="pdfdl" href="deciding-together-25-ways.pdf" download>
+        <img src="img/pdf-cover.png" alt="" width="150" height="212">
+        <span class="pdft"><b>25 ways to decide together</b><span class="smk">Free download · PDF · 5 pages · 3.6 MB</span><span class="btn pdfbtn">Download the PDF</span></span>
+      </a>
+    </section>
+  </div>
+  <div class="wrap">
+    <section class="block forwho">
+      <h2>Who this guide is for</h2>
+<p data-edit="dom:index:lead2" data-html="1">It is written for the people who make decisions in and around schools, public or private: students in councils, clubs and activities; teachers; parents; principals and owners; boards and policy makers; and the NGOs and universities that work with schools. Each structure is shown alongside the social forces that shape it, the pressures inside any group such as who speaks first, who stays quiet and who copies the crowd. The same structure can work well or badly depending on the context.</p>
+    </section>
+    <section class="block">
+      <ol class="stops" id="stops"></ol>
+    </section>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="entries.js"></script>
+<script src="config.js"></script>
+<script src="edits.js"></script>
+<script src="site.js"></script>
+<script src="scenes.js"></script>
+<script>
+window.PAGE = "path";
+window.page = function(){
+  const dl = document.querySelector(".pdfdl"); if (dl) dl.addEventListener("click", e => { e.preventDefault(); if (window.fgTrack) fgTrack("open", "Download: 25 ways PDF"); fgGate(dl.getAttribute("href"), "25 ways to decide together"); });
+  const FAMS = FG.families.filter(f => f.id !== "8");
+  const inFam = f => FG.structures.filter(s => S[s.id] && (FG.familyOf ? FG.familyOf[s.id] : s.family) === f.id && !(FG.asExample || {})[s.id]).sort((a,b) => (FG.order.indexOf(a.id) + 999*(FG.order.indexOf(a.id) < 0)) - (FG.order.indexOf(b.id) + 999*(FG.order.indexOf(b.id) < 0)));
+
+  const flink = id => F[id] ? `<a href="${fHref(id)}">${F[id].name}</a>` : "";
+  const card = s => built(s.id)
+    ? `<a class="scard" href="#${hy(s.id)}" data-id="${s.id}"><canvas width="460" height="288" aria-hidden="true" data-thumb="${s.id}"></canvas><span class="nm"${E(`str:${s.id}:name`)}>${esc(s.name)}</span><span class="ln"${E(`str:${s.id}:card`)}>${esc(s.card || s.line)}</span></a>`
+    : `<a class="scard draft" href="#${hy(s.id)}" data-id="${s.id}"><span class="ph"><span></span></span><span class="nm"${E(`str:${s.id}:name`)}>${esc(s.name)}</span><span class="ln"${E(`str:${s.id}:card`)}>${esc(s.card || s.line)}</span></a>`;
+  document.getElementById("stops").innerHTML = FAMS.map((f,n) => `
+    <li class="stop" id="group-${f.id}">
+      <span class="ring" aria-hidden="true">${n+1}</span>
+      <div class="body">
+        <h2${E(`fam:${f.id}:name`)}>${esc(f.name)}</h2>
+        <p class="sub"${E(`fam:${f.id}:sub`)}>${esc(f.sub)}</p>
+        <p${E(`fam:${f.id}:text`,true)}>${f.text}</p>
+        <div class="scards">${FG.structures.filter(s => s.family === f.id && !(FG.variantOf || {})[s.id] && !(FG.asExample || {})[s.id] && !(FG.subgroup || {})[s.id]).map(card).join("")}</div>
+        ${[...new Set(FG.structures.filter(s => s.family === f.id && (FG.subgroup || {})[s.id]).map(s => FG.subgroup[s.id]))].map(t => `<h3 class="subgroup">${esc(t)}</h3><div class="scards">${FG.structures.filter(s => s.family === f.id && FG.subgroup[s.id] === t).map(card).join("")}</div>`).join("")}
+      </div>
+    </li>`).join("") + `
+    <li class="stop" id="group-shaping">
+      <span class="ring" aria-hidden="true">+</span>
+      <div class="body">
+        <h2>Before you decide: shaping proposals</h2>
+        <p class="sub">Methods that improve what gets decided</p>
+        <p>None of the structures above work well on a weak proposal. Methods such as the nominal group technique, affinity mapping, pre-mortems and gradients of agreement help a group frame the question, gather ideas, understand each other and test support before anyone decides. They now have their own page, set out as a step-by-step guide.</p>
+        <p><a class="btn" href="shaping.html">Go to Shaping proposals →</a></p>
+      </div>
+    </li>`;
+  const thumbs = () => { readColors(); document.querySelectorAll("canvas[data-thumb]").forEach(c => drawStill(c, c.dataset.thumb)); };
+  thumbs();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", thumbs);
+  new MutationObserver(thumbs).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.scard, a.chip"); if (!a) return;
+    const href = a.getAttribute("href") || ""; if (!href.startsWith("#") && !href.startsWith("index.html#") && !href.startsWith("structures.html#")) return;
+    const id = unhy(href.split("#")[1]); if (!S[id]) return;
+    e.preventDefault(); openStructure(id);
+  });
+  const route = () => { const [h, part] = location.hash.slice(1).split("--"); const id = unhy(h); if (!S[id]) return; openStructure(id);
+    if (part === "risky" || part === "useful") setTimeout(() => { const el = document.querySelector("dialog .pcase." + part); if (el) el.scrollIntoView({block:"start"}); }, 60); };
+  addEventListener("hashchange", route); route();
+};
+</script>
+
+</body></html>

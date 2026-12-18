@@ -6,7 +6,7 @@ const FAM = {}; FG.families.forEach(f => FAM[f.id] = f);
 const hy = id => id.replace(/_/g, "-");
 const unhy = h => h.replace(/-/g, "_");
 const built = id => !!FG.entries[id];
-const sHref = id => "index.html#" + hy(id);
+const sHref = id => "structures.html#" + hy(id);
 const fHref = id => "forces.html#" + hy(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -199,7 +199,7 @@ document.addEventListener("click", async e => {
 });
 
 /* ---------- page chrome ---------- */
-const PAGES = [["index.html","Structures","path"],["forces.html","Social forces","forces"],["shaping.html","Shaping proposals","shaping"],["about.html","About","about"]];
+const PAGES = [["structures.html","Structures","path"],["forces.html","Social forces","forces"],["shaping.html","Shaping proposals","shaping"],["about.html","About","about"]];
 const EMBED = new URLSearchParams(location.search).has("embed");
 if (EMBED){
   document.documentElement.classList.add("embed");
@@ -881,7 +881,7 @@ function openStructure(id){
   DLG.dataset.id = id;
   const e = FG.entries[id], fam = FAM[s.family];
   DLG.innerHTML = `<div class="popin">
-    <div class="pophead"><p class="kicker"><a href="index.html#group-${fam.id}" data-group="${fam.id}">${esc(fam.name)}</a></p><span class="phact">${shareBtn("s", id, s.name, s.line)}<button class="btn close" type="button" aria-label="Close">✕</button></span></div>
+    <div class="pophead"><p class="kicker"><a href="structures.html#group-${fam.id}" data-group="${fam.id}">${esc(fam.name)}</a></p><span class="phact">${shareBtn("s", id, s.name, s.line)}<button class="btn close" type="button" aria-label="Close">✕</button></span></div>
     <h2 id="popTitle"${E(`str:${id}:name`)}>${esc(s.name)}</h2>
     <p class="popline"${E(`str:${id}:line`)}>${esc(s.line)}</p>
     ${e && e.summary ? `<figure class="hero"><img id="popImg" alt="Drawing of ${esc(s.name)}"><figcaption class="legend">${legendHTML(id)}</figcaption></figure>
