@@ -43,35 +43,39 @@
 <link rel="apple-touch-icon" href="img/icon-192.png?v=tree1">
 <link rel="stylesheet" href="site.css">
 <style>
-.hero{display:flex; flex-direction:column; gap:22px; padding-top:24px}
-.hero h1{font-size:clamp(2.4rem,7vw,6.4rem); line-height:1; max-width:14ch}
-.edition{align-self:flex-start; border:1px solid var(--ochre); border-radius:999px; padding:5px 14px; margin-bottom:-6px}
-.lede{font-size:1.08rem; max-width:62ch; color:var(--ink-soft); display:flex; flex-direction:column; gap:12px}
-.lede .big{font-family:var(--serif); font-size:clamp(1.5rem,3.4vw,2.2rem); line-height:1.15; color:var(--ink)}
-.faces{margin-top:34px}
-.faces .intro{max-width:70ch; color:var(--ink-mute); font-size:.95rem; margin-bottom:14px}
+.hero{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:32px; align-items:center; padding-top:28px}
+.hero .txt{display:flex; flex-direction:column; gap:18px}
+.edition{align-self:flex-start; border:1px solid var(--ochre); border-radius:999px; padding:5px 14px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4.6rem); line-height:1.02}
+.hero .lead{font-size:1.1rem; color:var(--ink-soft); max-width:46ch}
+.ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:4px}
+.ctas .btn{font-size:1rem; padding:12px 20px}
+.ctas .pri{background:var(--ochre); border-color:var(--ochre); color:#2A2113}
+.heroart{margin:0; border-radius:20px; overflow:hidden; aspect-ratio:1200/465; box-shadow:var(--shadow)}
+.heroart img{width:100%; height:100%; object-fit:cover; display:block}
+:root[data-theme="dark"] .heroart img{opacity:.85}
+.places{margin-top:56px}
+.places h2{font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:6px}
+.places .intro{color:var(--ink-soft); max-width:64ch; margin-bottom:18px}
 .doors{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
-.door{display:flex; flex-direction:column; gap:8px; padding:20px 22px; border-radius:16px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); transition:transform .15s, border-color .15s}
+.door{display:flex; flex-direction:column; gap:8px; padding:22px; border-radius:16px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); text-decoration:none; color:var(--ink); transition:transform .15s, border-color .15s}
 .door:hover{transform:translateY(-2px); border-color:var(--ochre)}
-.door .n{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--label)}
-.door b{font-family:var(--serif); font-weight:400; font-size:1.55rem; line-height:1.1}
+.door .q{font-family:var(--serif); font-size:1.45rem; line-height:1.15}
 .door p{color:var(--ink-soft); font-size:.95rem; flex:1}
 .door .go{color:var(--ochre-deep); font-weight:700; font-size:.95rem}
-.gmline{margin-top:18px; padding:14px 18px; border-left:3px solid var(--teal); color:var(--ink-soft)}
-.gmline a{color:var(--ochre-deep); font-weight:700}
-.www{margin-top:34px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.www{margin-top:56px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
 .www div{background:color-mix(in srgb, var(--teal) 10%, var(--paper)); border:1px solid color-mix(in srgb, var(--teal) 30%, transparent); border-radius:16px; padding:18px 20px}
 .www h2{font-size:1.25rem; color:var(--teal); margin-bottom:6px}
 .www p{color:var(--ink-soft); font-size:.95rem}
-.pdfwrap{margin-top:34px}
+.pdfwrap{margin-top:40px}
 .pdfdl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:24px; align-items:center; padding:20px 24px; border-radius:18px; background:var(--surface); border:1px solid var(--line); text-decoration:none; color:var(--ink); box-shadow:var(--shadow)}
-.pdfdl img{width:120px; height:auto; border-radius:6px; border:1px solid var(--line); transform:rotate(-2deg)}
+.pdfdl img{width:110px; height:auto; border-radius:6px; border:1px solid var(--line); transform:rotate(-2deg)}
 .pdft{display:flex; flex-direction:column; gap:8px; align-items:flex-start}
 .pdft b{font-family:var(--serif); font-weight:400; font-size:clamp(1.4rem,3vw,2rem); line-height:1.05}
 .smk{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--label)}
 .pdfbtn{font-size:1rem; padding:10px 20px; background:var(--ochre); border-color:var(--ochre); color:#2A2113}
-@media (max-width:820px){ .doors,.www{grid-template-columns:minmax(0,1fr)} .door{padding:16px 18px} .door b{font-size:1.35rem} }
-@media (max-width:560px){ .hero{padding-top:4px; gap:14px} .hero h1{font-size:2.1rem} .lede .big{font-size:1.35rem} .faces{margin-top:22px} .pdfdl{grid-template-columns:80px minmax(0,1fr); gap:14px; padding:14px} .pdfdl img{width:80px} .lede{font-size:1rem} }
+@media (max-width:900px){ .hero{grid-template-columns:minmax(0,1fr); gap:18px; padding-top:12px} .heroart{order:-1} .doors,.www{grid-template-columns:minmax(0,1fr)} .places,.www{margin-top:40px} }
+@media (max-width:560px){ .hero h1{font-size:2.2rem} .hero .lead{font-size:1rem} .ctas .btn{flex:1 1 auto; text-align:center} .pdfdl{grid-template-columns:80px minmax(0,1fr); gap:14px; padding:14px} .pdfdl img{width:80px} }
 </style>
 </head>
 <body>
@@ -82,37 +86,38 @@
 <main>
   <div class="wrap">
     <section class="hero">
-      <p class="kicker edition" data-edit="dom:home:edition">Education edition</p>
-      <h1 data-edit="dom:home:h1" data-html="1">A field guide to <em>deciding together</em></h1>
-      <div class="lede">
-        <p class="big" data-edit="dom:home:hook">Power hides in how we decide.</p>
-        <p data-edit="dom:home:lead1" data-html="1">Most of us picture two ways to make a decision: the person in charge makes the call, or everyone votes and the majority wins. Schools and groups have many more options than that, and each one shares power differently. This guide sets them out so you can choose <i>how</i> your group decides.</p>
+      <div class="txt">
+        <p class="kicker edition" data-edit="dom:home:edition">A field guide to deciding together · Education edition</p>
+        <h1 data-edit="dom:home:h1" data-html="1">Power hides in <em>how we decide</em></h1>
+        <p class="lead" data-edit="dom:home:lead1" data-html="1">Most of us picture two ways to make a decision: the person in charge makes the call, or everyone votes. Schools and groups have many more options than that, and each one shares power differently. This guide helps you choose <i>how</i> your group decides.</p>
+        <div class="ctas">
+          <a class="btn pri" href="tool.html">✦ Describe your situation</a>
+          <a class="btn" href="structures.html">Browse 25 ways to decide</a>
+        </div>
       </div>
+      <figure class="heroart"><img src="img/home-hero.jpg" alt="Woodcut-style illustration of people meeting under an awning beside a large tree." width="1200" height="465"></figure>
     </section>
 
-    <section class="faces">
-      <p class="intro" data-edit="dom:home:faces" data-html="1">In <i>Power: A Radical View</i> (1974), Steven Lukes describes three faces of power. The guide has a part for each one.</p>
+    <section class="places">
+      <h2 data-edit="dom:home:placesh">Where power hides</h2>
+      <p class="intro" data-edit="dom:home:places">The guide looks for power in three places, and has a part for each one.</p>
       <div class="doors">
         <a class="door" href="structures.html">
-          <span class="n">1 · Who has the final say</span>
-          <b>Structures</b>
-          <p data-edit="dom:home:door1">The first face is who wins when a decision is made: who gets a vote and who has the last word. Here are 25 structures that share that power in different ways, from one person deciding to consent rounds and lotteries.</p>
-          <span class="go">Browse the 25 structures →</span>
+          <span class="q">Who has the final say</span>
+          <p data-edit="dom:home:door1">Who gets a vote and who has the last word. 25 structures that share that power in different ways, from one person deciding to consent rounds and lotteries.</p>
+          <span class="go">Structures →</span>
         </a>
         <a class="door" href="shaping.html">
-          <span class="n">2 · What reaches the table</span>
-          <b>Shaping proposals</b>
-          <p data-edit="dom:home:door2">The second face is the agenda. Whoever frames the question has already shaped the answer. These steps help a group frame the question and hear everyone's options before anyone decides.</p>
-          <span class="go">See the six steps →</span>
+          <span class="q">What reaches the table</span>
+          <p data-edit="dom:home:door2">Whoever frames the question has already shaped the answer. Six steps to frame the question and hear everyone's options before anyone decides.</p>
+          <span class="go">Shaping proposals →</span>
         </a>
         <a class="door" href="forces.html">
-          <span class="n">3 · What nobody questions</span>
-          <b>Social forces</b>
-          <p data-edit="dom:home:door3">The third face is what seems so normal that nobody thinks to question it. Groupthink and the spiral of silence keep a group on the path it is already on. Naming them helps you design a process that catches them.</p>
-          <span class="go">Meet the social forces →</span>
+          <span class="q">What nobody questions</span>
+          <p data-edit="dom:home:door3">Groupthink, the spiral of silence and other pressures keep a group on the path it is already on. Naming them helps you design a process that catches them.</p>
+          <span class="go">Social forces →</span>
         </a>
       </div>
-      <p class="gmline" data-edit="dom:home:gm" data-html="1">Not sure where to start? <a href="tool.html">Guide me</a>: describe a situation at your school and it suggests a way to decide it.</p>
     </section>
 
     <section class="www">
@@ -123,7 +128,7 @@
 
     <section class="pdfwrap">
       <a class="pdfdl" href="deciding-together-25-ways.pdf" download>
-        <img src="img/pdf-cover.png" alt="" width="120" height="170">
+        <img src="img/pdf-cover.png" alt="" width="110" height="156">
         <span class="pdft"><b>25 ways to decide together</b><span class="smk">Free download · PDF · 5 pages · 3.6 MB</span><span class="btn pdfbtn">Download the PDF</span></span>
       </a>
     </section>
@@ -138,7 +143,7 @@
 window.PAGE = "home";
 window.page = function(){
   const dl = document.querySelector(".pdfdl"); if (dl) dl.addEventListener("click", e => { e.preventDefault(); if (window.fgTrack) fgTrack("open", "Download: 25 ways PDF"); fgGate(dl.getAttribute("href"), "25 ways to decide together"); });
-  document.querySelectorAll(".door").forEach(a => a.addEventListener("click", () => { if (window.fgTrack) fgTrack("open", "Home door: " + a.querySelector("b").textContent); }));
+  document.querySelectorAll(".door").forEach(a => a.addEventListener("click", () => { if (window.fgTrack) fgTrack("open", "Home door: " + a.querySelector(".q").textContent); }));
 };
 </script>
 </body>
