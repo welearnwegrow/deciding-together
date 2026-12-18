@@ -105,19 +105,16 @@
       <p class="intro" data-edit="dom:home:places">The guide looks for power in three places, and has a part for each one.</p>
       <div class="doors">
         <a class="door" href="structures.html">
-          <span class="q">Who has the final say</span>
+          <span class="q">Structures →</span>
           <p data-edit="dom:home:door1">Who gets a vote and who has the last word. 25 structures that share that power in different ways, from one person deciding to consent rounds and lotteries.</p>
-          <span class="go">Structures →</span>
         </a>
         <a class="door" href="shaping.html">
-          <span class="q">What reaches the table</span>
+          <span class="q">Shaping proposals →</span>
           <p data-edit="dom:home:door2">Whoever frames the question has already shaped the answer. Six steps to frame the question and hear everyone's options before anyone decides.</p>
-          <span class="go">Shaping proposals →</span>
         </a>
         <a class="door" href="forces.html">
-          <span class="q">What nobody questions</span>
+          <span class="q">Social forces →</span>
           <p data-edit="dom:home:door3">Groupthink, the spiral of silence and other pressures keep a group on the path it is already on. Naming them helps you design a process that catches them.</p>
-          <span class="go">Social forces →</span>
         </a>
       </div>
     </section>
@@ -147,7 +144,7 @@
 window.PAGE = "home";
 window.page = function(){
   document.querySelectorAll(".pdfdl, .pdfgo").forEach(dl => dl.addEventListener("click", e => { e.preventDefault(); if (window.fgTrack) fgTrack("open", "Download: 25 ways PDF"); fgGate(dl.getAttribute("href"), "25 ways to decide together"); }));
-  document.querySelectorAll(".door").forEach(a => a.addEventListener("click", () => { if (window.fgTrack) fgTrack("open", "Home door: " + a.querySelector(".q").textContent); }));
+  document.querySelectorAll(".door").forEach(a => a.addEventListener("click", () => { if (window.fgTrack) fgTrack("open", "Home door: " + a.querySelector(".q").textContent.replace(" →","")); }));
 };
 </script>
 </body>
