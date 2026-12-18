@@ -199,7 +199,7 @@ document.addEventListener("click", async e => {
 });
 
 /* ---------- page chrome ---------- */
-const PAGES = [["structures.html","Structures","path"],["forces.html","Social forces","forces"],["shaping.html","Shaping proposals","shaping"],["about.html","About","about"]];
+const PAGES = [["structures.html","Structures","path"],["shaping.html","Shaping proposals","shaping"],["forces.html","Social forces","forces"],["about.html","About","about"]];
 const EMBED = new URLSearchParams(location.search).has("embed");
 if (EMBED){
   document.documentElement.classList.add("embed");
